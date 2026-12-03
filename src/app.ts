@@ -25,6 +25,6 @@ export function createApp(env: BotEnv) {
 // Sets the number's webhook to this deployment, replacing the current one
 export async function setWebhook(env: BotEnv, baseUrl: string): Promise<string> {
   const url = new URL(WEBHOOK_PATH, baseUrl).toString();
-  await registerWebhook({ url, apiKey: env.D360_API_KEY });
+  await registerWebhook({ url, apiKey: env.D360_API_KEY }); // gitleaks:allow
   return url;
 }
