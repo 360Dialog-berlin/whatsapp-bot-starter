@@ -1,0 +1,3 @@
+# `apiKey: env.D360_API_KEY` reads an environment variable, not a key (marked gitleaks:allow).
+# CI scans the commit range, so the commit that added the line stays listed.
+d69d1fd673b1045c8a8521cec8147f72dba9045a:src/app.ts:generic-api-key:28
