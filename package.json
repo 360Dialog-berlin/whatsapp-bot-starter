@@ -26,6 +26,9 @@
     "typescript": "^5.7.2",
     "wrangler": "^4.40.0"
   },
+  "overrides": {
+    "ws": "^8.23.0"
+  },
   "cloudflare": {
     "bindings": {
       "D360_API_KEY": {

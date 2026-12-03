@@ -1,10 +1,10 @@
 # WhatsApp bot starter for 360Dialog
 
-A WhatsApp echo bot you can deploy in one click. It's built on [Chat SDK](https://chat-sdk.dev) and [`@360dialog/chat-adapter`](https://github.com/360dialog/chat-adapter).
+A WhatsApp echo bot you can deploy in one click. It's built on [Chat SDK](https://chat-sdk.dev) and [`@360dialog/chat-adapter`](https://github.com/360Dialog-berlin/chat-adapter).
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/360dialog-whatsapp-bot)
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/360dialog/whatsapp-bot-starter)
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/360dialog/whatsapp-bot-starter)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/360Dialog-berlin/whatsapp-bot-starter)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/360Dialog-berlin/whatsapp-bot-starter)
 
 ## What you need
 
@@ -41,7 +41,7 @@ bot.onSubscribedMessage(async (thread, message) => {
 });
 ```
 
-- Buttons and lists: Post a Chat SDK `Card` with `Button`s or a `Select`. See the [adapter README](https://github.com/360dialog/chat-adapter#sending).
+- Buttons and lists: Post a Chat SDK `Card` with `Button`s or a `Select`. See the [adapter README](https://github.com/360Dialog-berlin/chat-adapter#sending).
 - Templates: Outside the 24-hour customer service window you can only send templates. Use `bot.getAdapter("whatsapp").sendTemplate(...)`.
 - State: The starter keeps state in memory, which is lost on restart. To keep conversations, use [`@chat-adapter/state-redis`](https://chat-sdk.dev/adapters/official/redis) or [`@chat-adapter/state-pg`](https://chat-sdk.dev/adapters/official/postgres).
 
