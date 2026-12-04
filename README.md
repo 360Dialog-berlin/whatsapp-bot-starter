@@ -14,7 +14,7 @@ A WhatsApp echo bot you can deploy in one click. It's built on [Chat SDK](https:
 ## What happens when you deploy
 
 1. The platform copies this repo into your account, asks for the two values above and deploys.
-2. The bot sets your number's webhook to `https://<your-app>/webhook`. On Railway and Render this happens at startup. On Cloudflare it happens the first time you open the worker's URL.
+2. The bot sets your number's webhook to `https://<your-app>/webhook`. On Railway and Render this happens at startup. On Cloudflare it happens the first time you open the worker's URL, and only if the number has no webhook yet. If it already has one, the page tells you to set it in the Hub.
 3. Send a WhatsApp message to your number. The bot replies with `You said: ...`.
 
 **This replaces your number's current webhook.** If the number already sends webhooks somewhere else, use a test number, or set `D360_AUTO_WEBHOOK=false` and set the webhook yourself in the Hub as a multi-webhook.
@@ -36,6 +36,13 @@ For the Workers version, copy `.dev.vars.example` to `.dev.vars` and run `npm ru
 The bot is in [`src/bot.ts`](src/bot.ts). Replace the echo with your own logic:
 
 ```ts
+// First message of a chat
+bot.onNewMention(async (thread, message) => {
+  await thread.subscribe();
+  await thread.post(await answer(message.text));
+});
+
+// Every message after that
 bot.onSubscribedMessage(async (thread, message) => {
   await thread.post(await answer(message.text));
 });

@@ -65,6 +65,8 @@ server.listen(port, async () => {
   try {
     console.log(`360Dialog webhook set to ${await setWebhook(env, base)}`);
   } catch (error) {
+    // Fail the deploy instead of running without webhooks. The platform restarts it.
     console.error("Could not set the 360Dialog webhook:", error);
+    process.exit(1);
   }
 });
