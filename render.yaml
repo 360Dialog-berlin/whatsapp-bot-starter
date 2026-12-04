@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: 360dialog-whatsapp-bot
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    # Your copy deploys only when you choose to, not on every push to the starter.
+    autoDeployTrigger: off
+    envVars:
+      - key: D360_API_KEY
+        sync: false
+      - key: D360_WEBHOOK_SECRET
+        sync: false

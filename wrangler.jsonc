@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "360dialog-whatsapp-bot",
+  "main": "src/worker.ts",
+  "compatibility_date": "2025-09-01",
+  // Chat SDK and the adapter use Node APIs (crypto, Buffer).
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true }
+}

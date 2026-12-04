@@ -1,0 +1,43 @@
+{
+  "name": "360dialog-whatsapp-bot-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WhatsApp bot starter on 360Dialog and Chat SDK. Deploys to Railway, Render and Cloudflare Workers.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.node.json",
+    "start": "node dist/server.js",
+    "dev": "npm run build && node --env-file-if-exists=.env dist/server.js",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy",
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.worker.json --noEmit"
+  },
+  "dependencies": {
+    "@360dialog/chat-adapter": "^0.1.0",
+    "@chat-adapter/state-memory": "^4.45.0",
+    "chat": "^4.45.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261123.1",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^4.40.0"
+  },
+  "overrides": {
+    "ws": "^8.23.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "D360_API_KEY": {
+        "description": "Your channel's API key from the 360Dialog Hub. See https://docs.360dialog.com/docs/hub/api-key"
+      },
+      "D360_WEBHOOK_SECRET": {
+        "description": "Your platform secret from the 360Dialog Hub. The bot rejects webhooks without a valid signature."
+      }
+    }
+  },
+  "license": "MIT"
+}
